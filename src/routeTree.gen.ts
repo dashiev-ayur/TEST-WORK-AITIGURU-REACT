@@ -8,9 +8,9 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './../pages/__root'
-import { Route as AuthRouteImport } from './../pages/auth'
-import { Route as IndexRouteImport } from './../pages/index'
+import { Route as rootRouteImport } from './pages/__root'
+import { Route as AuthRouteImport } from './pages/auth'
+import { Route as IndexRouteImport } from './pages/index'
 
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',

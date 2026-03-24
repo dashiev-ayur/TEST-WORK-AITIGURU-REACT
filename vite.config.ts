@@ -11,7 +11,7 @@ export default defineConfig({
       target: 'react',
       autoCodeSplitting: true,
       routesDirectory: "./src/pages",
-      generatedRouteTree: "./src/app/routeTree.gen.ts",
+      generatedRouteTree: "./src/routeTree.gen.ts",
       routeFileIgnorePrefix: "-",
     }),
     react(),

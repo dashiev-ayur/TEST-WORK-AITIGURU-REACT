@@ -1,12 +1,3 @@
-import { ProgressBar } from "@/shared/components/ProgressBar";
-import { Table, TablePagination, tableColumnVariant } from "@/shared/components/Table";
-import { useProductTableQuery } from "@/shared";
-import { useTableStore } from "@/shared/stores";
-import AddProductDialog from "@/widgets/AddProductDialog";
-import ProductTableOrderButton from "@/widgets/ProductTableOrderButton";
-import ProductTableRefetchButton from "@/widgets/ProductTableRefetchButton";
-import { columns } from "@/widgets/ProductTable/сolumns";
-
 import {
   flexRender,
   getCoreRowModel,
@@ -15,6 +6,24 @@ import {
 } from "@tanstack/react-table";
 import { useEffect, useRef, useState } from "react";
 
+import {
+  Table,
+  TablePagination,
+  tableColumnVariant,
+  ProgressBar,
+} from "@/shared";
+
+import { EMPTY_SORTING, useTableStore } from "@/shared/stores";
+
+import {
+  ProductTableOrderButton,
+  ProductTableRefetchButton,
+  AddProductDialog,
+  useProductTableQuery,
+} from "@/features";
+
+import { columns } from "./сolumns";
+
 type ProductTableProps = {
   tableId: string;
 };
@@ -22,9 +31,15 @@ type ProductTableProps = {
 const ProductTable = ({ tableId }: ProductTableProps) => {
   const pageIndex = useTableStore((s) => s.tables[tableId]?.pageIndex ?? 0);
   const setPageIndex = useTableStore((s) => s.setPageIndex);
-  const sorting = useTableStore((s) => s.tables[tableId]?.sorting ?? []);
+
+  const sorting = useTableStore(
+    (s) => s.tables[tableId]?.sorting ?? EMPTY_SORTING,
+  );
   const setSorting = useTableStore((s) => s.setSorting);
-  const searchQuery = useTableStore((s) => s.tables[tableId]?.searchQuery ?? "");
+  
+  const searchQuery = useTableStore(
+    (s) => s.tables[tableId]?.searchQuery ?? "",
+  );
 
   const {
     rows,
@@ -100,16 +115,15 @@ const ProductTable = ({ tableId }: ProductTableProps) => {
         <Table.ScrollArea>
           {isError ? (
             <p className="px-4 py-8 text-center text-sm text-red-600">
-              {error instanceof Error ? error.message : "Не удалось загрузить данные"}
+              {error instanceof Error
+                ? error.message
+                : "Не удалось загрузить данные"}
             </p>
           ) : (
             <Table id={tableId}>
               <Table.Header>
                 {table.getHeaderGroups().map((headerGroup) => (
-                  <Table.Row
-                    key={headerGroup.id}
-                    header
-                  >
+                  <Table.Row key={headerGroup.id} header>
                     {headerGroup.headers.map((header) => (
                       <Table.Head
                         key={header.id}
@@ -138,19 +152,13 @@ const ProductTable = ({ tableId }: ProductTableProps) => {
               <Table.Body>
                 {isPending ? (
                   <Table.Row>
-                    <Table.Cell
-                      colSpan={columns.length}
-                      className="!py-10"
-                    >
+                    <Table.Cell colSpan={columns.length} className="!py-10">
                       <ProgressBar />
                     </Table.Cell>
                   </Table.Row>
                 ) : (
                   table.getRowModel().rows.map((row) => (
-                    <Table.Row
-                      key={row.id}
-                      selected={row.getIsSelected()}
-                    >
+                    <Table.Row key={row.id} selected={row.getIsSelected()}>
                       {row.getVisibleCells().map((cell) => (
                         <Table.Cell
                           key={cell.id}
@@ -170,9 +178,7 @@ const ProductTable = ({ tableId }: ProductTableProps) => {
           )}
         </Table.ScrollArea>
       </Table.Card>
-      {!isError && (
-        <TablePagination table={table} totalRowCount={total} />
-      )}
+      {!isError && <TablePagination table={table} totalRowCount={total} />}
     </div>
   );
 };

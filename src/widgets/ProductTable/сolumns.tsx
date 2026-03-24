@@ -1,6 +1,6 @@
 import { TableSortableColumnHeader } from "@/shared/components/Table";
 import { IconMoreHorizontal, IconPlus } from "@/shared/icons";
-import type { Product } from "@/shared/models/product";
+import type { Product } from "@/entities/product";
 import { createColumnHelper } from "@tanstack/react-table";
 
 const columnHelper = createColumnHelper<Product>();

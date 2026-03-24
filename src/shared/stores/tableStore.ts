@@ -1,6 +1,9 @@
 import type { SortingState } from "@tanstack/react-table";
 import { create } from "zustand";
 
+/** Стабильная ссылка: в селекторах Zustand нельзя возвращать `?? []` — новый массив на каждом getSnapshot. */
+export const EMPTY_SORTING: SortingState = [];
+
 type TableSlice = {
   pageIndex: number;
   sorting: SortingState;

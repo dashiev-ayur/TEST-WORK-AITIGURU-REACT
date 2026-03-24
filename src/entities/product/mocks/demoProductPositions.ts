@@ -1,4 +1,4 @@
-import type { Product } from "@/shared/models/product";
+import type { Product } from "../model/product";
 
 const NAMES = [
   "Смартфон Apple iPhone 17",

@@ -6,7 +6,7 @@ import {
   DropdownMenuTrigger,
 } from "@radix-ui/react-dropdown-menu";
 import { IconArrowDown, IconArrowUp, IconSort } from "@/shared/icons";
-import { useTableStore } from "@/shared/stores";
+import { EMPTY_SORTING, useTableStore } from "@/shared/stores";
 import { useCallback } from "react";
 
 const SORTABLE_COLUMNS = [
@@ -24,7 +24,9 @@ type ProductTableOrderButtonProps = {
 export default function ProductTableOrderButton({
   tableId,
 }: ProductTableOrderButtonProps) {
-  const sorting = useTableStore((s) => s.tables[tableId]?.sorting ?? []);
+  const sorting = useTableStore(
+    (s) => s.tables[tableId]?.sorting ?? EMPTY_SORTING,
+  );
   const setSorting = useTableStore((s) => s.setSorting);
   const active = sorting[0];
 

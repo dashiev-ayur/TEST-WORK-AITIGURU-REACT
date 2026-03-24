@@ -1,6 +1,6 @@
 import { http } from "@/shared/api/http";
 
-// Продукт из DummyJSON Products API 
+// Продукт из DummyJSON Products API
 // https://dummyjson.com/docs/products
 export type DummyJsonProduct = {
   id: number;

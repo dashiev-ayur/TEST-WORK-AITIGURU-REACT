@@ -1,8 +1,12 @@
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { toast } from "react-toastify";
+
 import { useNavigate } from "@tanstack/react-router";
+import { login } from "@/shared/api";
+
 import {
   AuthLogo,
   Button,
@@ -10,7 +14,7 @@ import {
   LabeledInput,
   OrDivider,
 } from "@/shared/components";
-import { login } from "@/shared/api";
+
 import {
   IconClear,
   IconEye,
@@ -18,7 +22,6 @@ import {
   IconLock,
   IconUser,
 } from "@/shared/icons";
-import { toast } from "react-toastify";
 
 const loginSchema = z.object({
   login: z.string().min(1, "Введите логин"),

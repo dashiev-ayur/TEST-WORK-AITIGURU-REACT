@@ -1,2 +1,2 @@
 export { useAuthStore } from "@/shared/stores/authStore";
-export { useTableStore } from "@/shared/stores/tableStore";
+export { EMPTY_SORTING, useTableStore } from "@/shared/stores/tableStore";
