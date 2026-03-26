@@ -1,10 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { startTransition, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { z } from "zod";
 import { AppDialog } from "@/shared/components/Dialog";
 import { Button, LabeledInput } from "@/shared/components";
+import { useAddProduct } from "@/shared/hooks";
 import {
   IconBanknote,
   IconBarcode,
@@ -34,6 +35,7 @@ export type FormValues = z.infer<typeof schema>;
 
 const AddProductDialog = () => {
   const [open, setOpen] = useState(false);
+  const { mutateAsync, isPending } = useAddProduct();
 
   const { control, handleSubmit, reset } = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -45,27 +47,19 @@ const AddProductDialog = () => {
     },
   });
 
-  const onSubmit = () => {
-    startTransition(async () => {
-      try {
-        // TODO: addOptimisticProduct(values);
-        // TODO: await createProduct(values);
-        toast.success("Позиция успешно добавлена.");
-        // или
-        // throw new Error("Создание продукта пока не работает. Попробуйте позже.");        
-        
-        reset();
-        setOpen(false);
-      } catch (error) {
-        toast.error(
-          error instanceof Error
-            ? error.message
-            : "Не удалось добавить позицию!",
-        );
-      } finally {
-        //
-      }
-    });
+  const onSubmit = async (values: FormValues) => {
+    try {
+      await mutateAsync(values);
+      toast.success("Позиция успешно добавлена.");
+      reset();
+      setOpen(false);
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Не удалось добавить позицию!",
+      );
+    }
   };
 
   return (
@@ -122,8 +116,8 @@ const AddProductDialog = () => {
           autoComplete="off"
           leftIcon={<IconBarcode className="size-5" />}
         />
-        <Button type="submit" size="lg">
-          Сохранить
+        <Button type="submit" size="lg" disabled={isPending}>
+          {isPending ? "Сохранение…" : "Сохранить"}
         </Button>
       </form>
     </AppDialog>

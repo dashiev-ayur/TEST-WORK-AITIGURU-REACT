@@ -26,6 +26,14 @@ export type ProductsListResponse = {
   limit: number;
 };
 
+/** Данные формы добавления (совпадает с полями AddProductDialog). */
+export type CreateProductInput = {
+  name: string;
+  price: string;
+  vendor: string;
+  sku: string;
+};
+
 export type GetProductsParams = {
   // Поиск по названию и описанию (`GET /products/search`)
   q?: string;
@@ -68,4 +76,20 @@ export async function getProducts(
   const url = isSearch ? "/products/search" : "/products";
   const { data } = await http.get<ProductsListResponse>(url, { params: query });
   return data;
+}
+
+// Добавление продукта в DummyJSON Products API
+// https://dummyjson.com/docs/products#products-add
+export async function createProduct(
+  input: CreateProductInput,
+): Promise<DummyJsonProduct> {
+  throw new Error("Создание продукта временно отключено! Попробуйте позже.");
+  // const price = Number(input.price.replace(",", "."));
+  // const { data } = await http.post<DummyJsonProduct>("/products/add", {
+  //   title: input.name.trim(),
+  //   price,
+  //   brand: input.vendor.trim(),
+  //   sku: input.sku.trim(),
+  // });
+  // return data;
 }
