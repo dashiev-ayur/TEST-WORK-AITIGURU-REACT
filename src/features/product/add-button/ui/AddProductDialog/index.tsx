@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useOptimistic, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { z } from "zod";
@@ -34,6 +34,7 @@ export type FormValues = z.infer<typeof schema>;
 
 const AddProductDialog = () => {
   const [open, setOpen] = useState(false);
+
   const { control, handleSubmit, reset } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
