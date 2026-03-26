@@ -83,7 +83,10 @@ export async function getProducts(
 export async function createProduct(
   input: CreateProductInput,
 ): Promise<DummyJsonProduct> {
+
+  await new Promise((resolve) => setTimeout(resolve, 1000));
   throw new Error("Создание продукта временно отключено! Попробуйте позже.");
+  //
   // const price = Number(input.price.replace(",", "."));
   // const { data } = await http.post<DummyJsonProduct>("/products/add", {
   //   title: input.name.trim(),
