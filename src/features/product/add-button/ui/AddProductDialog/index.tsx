@@ -1,5 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useOptimistic, useState } from "react";
+import { startTransition, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { z } from "zod";
@@ -46,9 +46,26 @@ const AddProductDialog = () => {
   });
 
   const onSubmit = () => {
-    toast.success("Позиция успешно добавлена");
-    reset();
-    setOpen(false);
+    startTransition(async () => {
+      try {
+        // TODO: addOptimisticProduct(values);
+        // TODO: await createProduct(values);
+        toast.success("Позиция успешно добавлена.");
+        // или
+        // throw new Error("Создание продукта пока не работает. Попробуйте позже.");        
+        
+        reset();
+        setOpen(false);
+      } catch (error) {
+        toast.error(
+          error instanceof Error
+            ? error.message
+            : "Не удалось добавить позицию!",
+        );
+      } finally {
+        //
+      }
+    });
   };
 
   return (
@@ -62,7 +79,11 @@ const AddProductDialog = () => {
       }}
       title="Добавить позицию"
       trigger={
-        <Button type="button" variant="primary" icon={<IconPlus className="size-5" />}>
+        <Button
+          type="button"
+          variant="primary"
+          icon={<IconPlus className="size-5" />}
+        >
           Добавить
         </Button>
       }
